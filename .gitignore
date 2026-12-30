@@ -1,0 +1,7 @@
+# Sales exports can contain private business data. Keep all CSVs out of Git.
+*.csv
+!sample/example.csv
+
+# Local tooling and operating-system files
+node_modules/
+.DS_Store
