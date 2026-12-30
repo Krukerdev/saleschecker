@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A private, browser-only grocery sales dashboard.">
+  <title>Shelfview — grocery sales, made clearer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 11h7l-1 9 10-12h-7z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9m6 7V4m6 12v-5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1a5.5 5.5 0 0 1 11 0v1M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4V20"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 7h14m-3-3 3 3-3 3M20 17H6m3 3-3-3 3-3"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h2m4 0h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 2.8 7.6 7.5 9.5 4.7-1.9 7.5-5.1 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M4 18v2h16v-2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Shelfview home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span><strong>Shelfview<span class="brand-dot">.</span></strong><small>SALES INSIGHTS</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#overview"><svg><use href="#i-grid"/></svg><span>Overview</span></a>
+        <a class="nav-link" href="#actions"><svg><use href="#i-bolt"/></svg><span>Top actions</span></a>
+        <a class="nav-link" href="#urgent"><svg><use href="#i-box"/></svg><span>Product health</span></a>
+        <a class="nav-link" href="#departments"><svg><use href="#i-bars"/></svg><span>Departments</span></a>
+        <a class="nav-link" href="#vendors"><svg><use href="#i-users"/></svg><span>Vendors</span></a>
+        <button class="nav-link" type="button" id="nav-compare"><svg><use href="#i-compare"/></svg><span>Compare files</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-icon"><svg><use href="#i-shield"/></svg></div>
+        <strong>Private by design</strong>
+        <p>Your sales data stays right here on your device.</p>
+        <span>NO UPLOADS. NO TRACKING.</span>
+      </div>
+      <div class="sidebar-footer">A little more clarity, every day.</div>
+    </aside>
+
+    <main class="main" id="top">
+      <header class="topbar">
+        <div class="breadcrumb"><span>WORKSPACE</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">OVERVIEW</strong></div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-button theme-button" id="theme-toggle" aria-label="Switch color theme" title="Switch color theme"><svg class="moon-icon"><use href="#i-moon"/></svg><svg class="sun-icon"><use href="#i-sun"/></svg></button>
+          <button type="button" class="button button-quiet settings-button" id="open-settings"><svg><use href="#i-sliders"/></svg><span>Rule settings</span></button>
+          <button type="button" class="button button-primary add-button" data-choose-files><svg><use href="#i-plus"/></svg><span>Add file</span></button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <div id="empty-view">
+          <div class="empty-intro">
+            <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE MORE CLARITY</div>
+            <h1>Good decisions<br>start <em>here.</em></h1>
+            <p>Turn a sales file into a clearer picture of what's working, what needs attention, and where to go next.</p>
+          </div>
+          <div class="welcome-grid">
+            <section class="upload-card" id="drop-zone" aria-labelledby="drop-title">
+              <div class="upload-icon"><svg><use href="#i-upload"/></svg></div>
+              <div class="upload-copy">
+                <span class="section-kicker">YOUR WORKSPACE STARTS HERE</span>
+                <h2 id="drop-title">Drop your CSV files here</h2>
+                <p>Or choose files from your device to get started.</p>
+              </div>
+              <button type="button" class="button button-primary button-large" data-choose-files><svg><use href="#i-plus"/></svg>Choose files</button>
+              <p class="upload-privacy"><svg><use href="#i-shield"/></svg>Your file stays on your device. Nothing is uploaded.</p>
+            </section>
+            <section class="example-card" aria-labelledby="example-title">
+              <div class="example-art" aria-hidden="true">
+                <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+                <div class="art-sheet back-sheet"><span></span><span></span><span></span></div>
+                <div class="art-sheet front-sheet"><div class="art-sheet-head"><i></i><i></i></div><div class="art-bars"><b></b><b></b><b></b><b></b><b></b></div><div class="art-line"></div><div class="art-line short"></div></div>
+                <div class="art-sparkle">✳</div>
+              </div>
+              <div class="example-content">
+                <span class="section-kicker">JUST LOOKING AROUND?</span>
+                <h2 id="example-title">See how it works.</h2>
+                <p>Explore the dashboard with a small, entirely made-up dataset. No file needed.</p>
+                <button type="button" class="text-link" id="try-example">Try with example data <svg><use href="#i-arrow"/></svg></button>
+              </div>
+            </section>
+          </div>
+          <div class="trust-row" aria-label="About this tool">
+            <div><span class="trust-check"><svg><use href="#i-check"/></svg></span><span><strong>Yours to keep</strong><small>Files stay on your device</small></span></div>
+            <div><span class="trust-check"><svg><use href="#i-check"/></svg></span><span><strong>No account needed</strong><small>Just open and explore</small></span></div>
+            <div><span class="trust-check"><svg><use href="#i-check"/></svg></span><span><strong>Clear next steps</strong><small>Simple rules, no guesswork</small></span></div>
+          </div>
+          <p class="empty-footnote">Looking for the format? <a href="sample/example.csv" download>Download the fictional example CSV</a>.</p>
+        </div>
+
+        <div id="workspace" hidden>
+          <div class="page-heading" id="overview">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR SALES AT A GLANCE</div>
+              <h1>A clearer view of your sales<span class="heading-period">.</span></h1>
+              <p>Understand the numbers, spot opportunities, and know what to do next.</p>
+            </div>
+            <div class="heading-meta"><span class="live-dot"></span><span id="file-meta">Ready to explore</span></div>
+          </div>
+
+          <div class="workspace-bar">
+            <div class="file-control">
+              <span class="file-icon"><svg><use href="#i-box"/></svg></span>
+              <div class="file-select-wrap"><label for="active-file">WORKING FILE</label><select id="active-file" aria-label="Working file"></select></div>
+              <button type="button" class="small-link" id="rename-file">Rename</button>
+              <button type="button" class="small-link muted-link" id="remove-file">Remove</button>
+            </div>
+            <div class="view-switch" aria-label="Report view">
+              <button type="button" id="single-tab" class="selected" aria-pressed="true">Single view</button>
+              <button type="button" id="compare-tab" aria-pressed="false">Compare files</button>
+            </div>
+          </div>
+          <div class="compare-selects" id="compare-selects" hidden>
+            <label>BEFORE FILE<select id="before-file"></select></label>
+            <span class="compare-arrow" aria-hidden="true">→</span>
+            <label>AFTER FILE<select id="after-file"></select></label>
+            <p>Choose files that cover the same length of time for a fair comparison.</p>
+          </div>
+
+          <details class="filter-panel" id="filter-panel">
+            <summary><span class="filter-summary"><span class="filter-icon"><svg><use href="#i-sliders"/></svg></span><span><strong>Filter this report <span id="filter-count" class="filter-count" hidden>0</span></strong><small>Department, vendor, product, date, margin and more</small></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="filter-content">
+              <div class="filter-grid">
+                <label class="filter-search">Product or UPC<div class="input-with-icon"><svg><use href="#i-search"/></svg><input id="filter-search" type="search" placeholder="Search products or UPC"></div></label>
+                <label>Department<select id="filter-department"><option value="">All departments</option></select></label>
+                <label>Vendor<select id="filter-vendor"><option value="">All vendors</option></select></label>
+                <label>Flag type<select id="filter-flag"><option value="">All products</option><option value="loss">Loss maker</option><option value="belowCost">At or below cost</option><option value="missing">Missing data</option><option value="suspicious">Suspicious</option><option value="hero">Hero</option><option value="gem">Hidden gem</option><option value="delist">Delist review</option><option value="lowMargin">Low-margin seller</option></select></label>
+                <label>Last sold from<input id="filter-date-from" type="date"></label>
+                <label>Last sold to<input id="filter-date-to" type="date"></label>
+                <label>Margin from %<input id="filter-margin-min" type="number" step="any" placeholder="No minimum"></label>
+                <label>Margin to %<input id="filter-margin-max" type="number" step="any" placeholder="No maximum"></label>
+                <label>Units from<input id="filter-units-min" type="number" step="any" placeholder="No minimum"></label>
+                <label>Units to<input id="filter-units-max" type="number" step="any" placeholder="No maximum"></label>
+              </div>
+              <div class="filter-footer"><span id="filter-context">Dates refer to last sold, not the file's reporting period.</span><button type="button" class="small-link" id="clear-filters">Clear filters</button></div>
+            </div>
+          </details>
+
+          <div id="single-view">
+            <section class="report-section summary-section" aria-labelledby="summary-heading">
+              <div class="section-heading compact"><div><div class="section-kicker">THE BIG PICTURE</div><h2 id="summary-heading">Sales overview</h2><p id="summary-caption">The numbers that matter, in one place.</p></div><span class="subtle-pill" id="row-count"></span></div>
+              <div class="summary-grid" id="summary-cards"></div>
+            </section>
+
+            <section class="report-section" id="actions" aria-labelledby="actions-heading">
+              <div class="section-heading"><div><div class="section-kicker">YOUR NEXT MOVES</div><h2 id="actions-heading">Top actions</h2><p>Start with the opportunities and problems connected to the most revenue.</p></div><span class="subtle-pill">RANKED BY REVENUE</span></div>
+              <div class="action-grid" id="action-cards"></div>
+              <p class="section-note">Amounts are reported revenue represented, not projected savings. Categories can overlap.</p>
+            </section>
+
+            <section class="report-section" id="urgent" aria-labelledby="urgent-heading">
+              <div class="section-heading"><div><div class="section-kicker">NEEDS A CLOSER LOOK</div><h2 id="urgent-heading">Urgent price problems</h2><p>Products with a recorded loss or a current price at or below unit cost.</p></div><span class="issue-pill" id="urgent-count">0 TO REVIEW</span></div>
+              <div class="inline-note warning-note"><svg><use href="#i-info"/></svg><span>Suggested prices are a starting point — <strong>verify cost and pack size first</strong>.</span></div>
+              <div id="urgent-table"></div>
+            </section>
+
+            <section class="report-section" id="heroes" aria-labelledby="heroes-heading">
+              <div class="section-heading"><div><div class="section-kicker">KEEP THE MOMENTUM</div><h2 id="heroes-heading">Hero products</h2><p id="hero-explanation">Your top 10% by revenue in this file. Keep an eye on availability.</p></div><span class="subtle-pill">DON'T RUN OUT</span></div>
+              <div class="split-grid hero-split">
+                <div class="surface chart-card"><div class="card-heading"><div><h3>Top products by revenue</h3><p>Top 10 by revenue in the current selection</p></div><span class="chart-unit">REVENUE</span></div><div class="chart-wrap product-chart-wrap"><canvas id="product-chart" role="img" aria-label="Top products by revenue"></canvas><div class="chart-empty" id="product-chart-empty" hidden>No products to chart.</div></div></div>
+                <div class="surface profit-card"><div class="card-heading"><div><h3>Top profit</h3><p>Products contributing the most profit</p></div><span class="mini-icon"><svg><use href="#i-bars"/></svg></span></div><div id="top-profit-list" class="ranked-list"></div></div>
+              </div>
+              <div id="hero-table"></div>
+            </section>
+
+            <section class="report-section" id="gems" aria-labelledby="gems-heading">
+              <div class="section-heading"><div><div class="section-kicker">WORTH A SECOND LOOK</div><h2 id="gems-heading">Hidden gems</h2><p>Steady sellers with healthy margins and a recent last-sold date.</p></div><span class="subtle-pill">GROWTH OPPORTUNITY</span></div>
+              <div id="gems-table"></div>
+            </section>
+
+            <section class="report-section" id="delist" aria-labelledby="delist-heading">
+              <div class="section-heading"><div><div class="section-kicker">MAKE ROOM FOR WHAT WORKS</div><h2 id="delist-heading">Delist review</h2><p>Slow sellers with an older last-sold date; review context before removing anything.</p></div></div>
+              <div id="delist-table"></div>
+            </section>
+
+            <section class="report-section" aria-labelledby="landscape-heading">
+              <div class="section-heading"><div><div class="section-kicker">A DIFFERENT PERSPECTIVE</div><h2 id="landscape-heading">Product landscape</h2><p>See reported margin against units sold; problem flags are highlighted.</p></div></div>
+              <div class="surface chart-card scatter-card"><div class="card-heading"><div><h3>Margin vs. units sold</h3><p>Each dot is a row from your file</p></div><div class="chart-legend"><span><i class="legend-other"></i>Other</span><span><i class="legend-normal"></i>Hero / gem</span><span><i class="legend-warning"></i>Needs review</span><span><i class="legend-danger"></i>Price problem</span></div></div><div class="chart-wrap scatter-wrap"><canvas id="scatter-chart" role="img" aria-label="Reported margin versus units sold"></canvas><div class="chart-empty" id="scatter-chart-empty" hidden>No products with both units and margin to chart.</div></div></div>
+            </section>
+
+            <section class="report-section" id="departments" aria-labelledby="departments-heading">
+              <div class="section-heading"><div><div class="section-kicker">WHERE SALES HAPPEN</div><h2 id="departments-heading">Departments</h2><p>Compare revenue, margin, and revenue per product across departments.</p></div></div>
+              <div class="surface chart-card group-chart-card"><div class="card-heading"><div><h3>Revenue by department</h3><p>Top 10 by filtered revenue, highest first</p></div><span class="chart-unit">REVENUE</span></div><div class="chart-wrap group-chart-wrap"><canvas id="department-chart" role="img" aria-label="Revenue by department"></canvas><div class="chart-empty" id="department-chart-empty" hidden>No departments to chart.</div></div></div>
+              <div id="department-table"></div>
+            </section>
+
+            <section class="report-section" id="vendors" aria-labelledby="vendors-heading">
+              <div class="section-heading"><div><div class="section-kicker">THE BIGGER PICTURE</div><h2 id="vendors-heading">Vendors</h2><p>See who contributes revenue and profit, and compare margins.</p></div></div>
+              <div class="surface chart-card group-chart-card"><div class="card-heading"><div><h3>Revenue by vendor</h3><p>Top 10 by filtered revenue, highest first</p></div><span class="chart-unit">REVENUE</span></div><div class="chart-wrap group-chart-wrap"><canvas id="vendor-chart" role="img" aria-label="Revenue by vendor"></canvas><div class="chart-empty" id="vendor-chart-empty" hidden>No vendors to chart.</div></div></div>
+              <div id="vendor-table"></div>
+            </section>
+
+            <section class="report-section" id="products" aria-labelledby="products-heading">
+              <div class="section-heading"><div><div class="section-kicker">THE DETAILS</div><h2 id="products-heading">All products</h2><p>Every source row is kept separate in single view, including duplicates.</p></div></div>
+              <div id="products-table"></div>
+            </section>
+
+            <section class="report-section" id="what-if" aria-labelledby="what-if-heading">
+              <div class="section-heading"><div><div class="section-kicker">EXPLORE A POSSIBILITY</div><h2 id="what-if-heading">What if you changed a price?</h2><p>Try a price and enter your own expectation for the change in units sold.</p></div><span class="subtle-pill">YOUR ASSUMPTIONS</span></div>
+              <div class="surface what-if-card">
+                <div class="what-if-inputs">
+                  <label>Choose a product<select id="what-if-product"><option value="">Select a product</option></select></label>
+                  <div class="what-if-pair"><label>New price ($)<input id="what-if-price" type="number" min="0.01" step="0.01" placeholder="e.g. 4.99"></label><label>Expected change in units (%)<input id="what-if-units" type="number" min="-100" step="any" placeholder="Enter 0 for no change"></label></div>
+                  <p class="what-if-current" id="what-if-current">Choose a product to see its current price and unit cost.</p>
+                </div>
+                <div class="what-if-result" id="what-if-result"><span class="section-kicker">THE SCENARIO</span><strong>Your what-if appears here</strong><p>Enter a price and your expected unit change to see the modeled difference.</p></div>
+              </div>
+              <p class="section-note">This is a model, not reported profit: it uses the current price and unit cost for the reported units. It does not predict demand.</p>
+            </section>
+          </div>
+
+          <div id="compare-view" hidden>
+            <section class="report-section summary-section" aria-labelledby="compare-heading">
+              <div class="section-heading"><div><div class="section-kicker">SIDE BY SIDE</div><h2 id="compare-heading">Compare your files</h2><p>See what changed from before to after, using matched products.</p></div></div>
+              <div class="inline-note warning-note"><svg><use href="#i-info"/></svg><span>Comparisons are only fair when both files cover the same length of time. Last-sold dates do not establish the reporting period.</span></div>
+              <div class="compare-summary-grid" id="compare-summary"></div>
+            </section>
+            <section class="report-section" aria-labelledby="movement-heading">
+              <div class="section-heading"><div><div class="section-kicker">WHAT MOVED</div><h2 id="movement-heading">Biggest changes</h2><p>Ranked by change in reported revenue; new and missing products are included.</p></div></div>
+              <div class="split-grid"><div class="surface movement-card"><h3>Biggest gainers <span>↑</span></h3><div id="gainers-list" class="ranked-list"></div></div><div class="surface movement-card"><h3>Biggest decliners <span>↓</span></h3><div id="decliners-list" class="ranked-list"></div></div></div>
+            </section>
+            <section class="report-section" aria-labelledby="compare-dept-heading">
+              <div class="section-heading"><div><div class="section-kicker">DEPARTMENT MOVEMENT</div><h2 id="compare-dept-heading">Changes by department</h2><p>Revenue, profit, margin and units, before and after.</p></div></div>
+              <div id="compare-department-table"></div>
+            </section>
+            <section class="report-section" aria-labelledby="compare-products-heading">
+              <div class="section-heading"><div><div class="section-kicker">PRODUCT MOVEMENT</div><h2 id="compare-products-heading">Changes by product</h2><p>See revenue, profit, margin and unit changes, including new and missing products.</p></div></div>
+              <div class="compare-counts" id="compare-counts"></div>
+              <div class="split-grid compare-new-missing"><div id="new-products-table"></div><div id="missing-products-table"></div></div>
+              <div id="compare-products-table"></div>
+            </section>
+            <section class="report-section" aria-labelledby="price-changes-heading">
+              <div class="section-heading"><div><div class="section-kicker">PRICE &amp; COST</div><h2 id="price-changes-heading">Cost and price changes</h2><p>Products where the current price, case cost, or calculated unit cost changed.</p></div></div>
+              <div id="price-changes-table"></div>
+              <p class="section-note">Duplicate rows are combined only in Compare. For price, cost, department and vendor, the row with the newest last-sold date is used; ties use the later row. Products are matched by UPC, then by an unambiguous name when a UPC is blank.</p>
+            </section>
+          </div>
+
+          <section class="report-section limits-section" id="data-problems" aria-labelledby="data-problems-heading">
+            <div class="section-heading"><div><div class="section-kicker">GOOD TO KNOW</div><h2 id="data-problems-heading">Data problems &amp; limits</h2><p>A little context helps make the numbers more useful.</p></div></div>
+            <div class="limits-grid"><div class="surface limits-card"><h3>Things to check</h3><ul id="data-notes"></ul></div><div class="surface limits-card"><h3>What this file can't tell you</h3><p>This file cannot show seasonality, day-of-week patterns, waste, stock on hand, or items bought together.</p><p>Last-sold dates are assumed from the file; they do not identify the sales reporting period.</p></div></div>
+          </section>
+          <footer class="report-footer"><span><span class="footer-mark">▰</span> Shelfview <span class="footer-separator">/</span> A clearer view, right on your device.</span><span>No uploads. No tracking.</span></footer>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <input id="file-input" type="file" accept=".csv,text/csv" multiple hidden>
+
+  <dialog id="mapping-dialog" class="dialog mapping-dialog" aria-labelledby="mapping-title">
+    <form id="mapping-form" novalidate>
+      <div class="dialog-header"><div><div class="section-kicker">A QUICK CHECK</div><h2 id="mapping-title">Match your columns</h2><p id="mapping-description">This file does not match the expected layout. Choose the correct column for each field.</p></div><button type="button" class="icon-button dialog-close" id="cancel-mapping" aria-label="Cancel import"><svg><use href="#i-close"/></svg></button></div>
+      <div class="mapping-body"><div class="inline-note warning-note" id="mapping-reasons"></div><p class="dialog-help">Column numbers start at 1. Required fields are marked with an asterisk. Dates must be YYYY/MM/DD; blank values are allowed.</p><div class="mapping-grid" id="mapping-grid"></div><div class="form-error" id="mapping-error" role="alert" hidden></div></div>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-mapping-bottom">Cancel import</button><button type="submit" class="button button-primary">Use these columns</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" class="dialog settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form" novalidate>
+      <div class="dialog-header"><div><div class="section-kicker">MAKE IT YOURS</div><h2 id="settings-title">Rule settings</h2><p>Adjust the thresholds used throughout this report. Changes stay in this tab only.</p></div><button type="button" class="icon-button dialog-close" id="close-settings" aria-label="Close settings"><svg><use href="#i-close"/></svg></button></div>
+      <div class="settings-body">
+        <div class="setting-group"><h3>Unusual values &amp; heroes</h3><div class="setting-grid"><label>Suspicious margin above %<input name="suspiciousMargin" type="number" min="0" step="any" required></label><label>Unit cost above × retail<input name="suspiciousCostMultiple" type="number" min="0" step="any" required></label><label>Top revenue products %<input name="heroPercent" type="number" min="0" max="100" step="any" required></label></div></div>
+        <div class="setting-group"><h3>Delist review</h3><div class="setting-grid"><label>Units sold at or below<input name="delistUnits" type="number" min="0" step="any" required></label><label>Last sold more than days ago<input name="delistDays" type="number" min="0" step="1" required></label></div></div>
+        <div class="setting-group"><h3>Hidden gems</h3><div class="setting-grid"><label>Minimum units<input name="gemUnitsMin" type="number" min="0" step="any" required></label><label>Maximum units<input name="gemUnitsMax" type="number" min="0" step="any" required></label><label>Minimum reported margin %<input name="gemMarginMin" type="number" step="any" required></label><label>Maximum reported margin %<input name="gemMarginMax" type="number" step="any" required></label><label>Minimum current margin %<input name="gemCurrentMarginMin" type="number" step="any" required></label><label>Last sold within days<input name="gemDays" type="number" min="0" step="1" required></label></div></div>
+        <div class="setting-group"><h3>Low-margin sellers &amp; suggestions</h3><div class="setting-grid"><label>Revenue above $<input name="lowRevenue" type="number" min="0" step="any" required></label><label>Current margin below %<input name="lowCurrentMargin" type="number" step="any" required></label><label>Suggested target margin %<input name="targetMargin" type="number" min="0" max="99.99" step="any" required></label></div></div>
+        <p class="dialog-help">Loss, at-or-below-cost, and missing-data rules use their stated zero/cost checks and do not need thresholds. Dates are relative to the newest last-sold date in each file.</p><div class="form-error" id="settings-error" role="alert" hidden></div>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" id="reset-settings">Reset defaults</button><button type="submit" class="button button-primary">Apply settings</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="rename-dialog" class="dialog small-dialog" aria-labelledby="rename-title">
+    <form id="rename-form"><div class="dialog-header"><div><div class="section-kicker">WORKING FILE</div><h2 id="rename-title">Give this file a name</h2><p>This only changes its label in your browser.</p></div><button type="button" class="icon-button dialog-close" id="cancel-rename" aria-label="Cancel rename"><svg><use href="#i-close"/></svg></button></div><div class="rename-body"><label>File name<input id="rename-input" maxlength="100" required></label></div><div class="dialog-actions"><button type="button" class="button button-quiet" id="cancel-rename-bottom">Cancel</button><button type="submit" class="button button-primary">Save name</button></div></form>
+  </dialog>
+
+  <script src="vendor/papaparse.min.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="sample/example-data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
