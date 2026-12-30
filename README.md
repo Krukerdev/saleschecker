@@ -1,6 +1,8 @@
 # saleschecker
 A thing to put .csv files to check sales and what can be done to increase profits.
 
+https://krukerdev.github.io/saleschecker/
+
 ## Open the dashboard
 
 Open `index.html` directly in a modern browser, or visit the repository's GitHub Pages site. There is no installation, build step, account, or server component. Choose one or more CSV files, or select **Try with example data** to explore an entirely fictional dataset. The dashboard starts empty on every new page load.
