@@ -1,5 +1,5 @@
 # saleschecker
-A thing to put .csv files to check sales and what can be done to increase profits.
+A thing to put .csv files to check sales and what can be done to increase profits. 
 
 https://krukerdev.github.io/saleschecker/
 
